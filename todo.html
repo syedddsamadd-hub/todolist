@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDO-App</title>
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, aqua, #0984e3);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+     h1{
+        text-transform: capitalize;
+        color: #0984e3;
+        margin: 15px;
+        font-size: 50px;
+     }
+    .list {
+      background: linear-gradient(35deg,#74b9ff,#fff);
+      padding: 70px;
+      width: auto;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .list input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #0984e3;
+      border-radius: 8px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    #btn {
+      background: #0984e3;
+      color: white;
+      text-transform: capitalize;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      margin: 8px 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    #btn:hover {
+      opacity: 0.8;
+    }
+
+    h2 {
+      color: red;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    ol {
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #f1f2f6;
+      margin-bottom: 10px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: #fff solid;
+      border-left: 5px solid navy;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    li:hover {
+      background:  #0984e3;
+    }
+
+    .delbtn {
+      background: #d63031;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-transform: capitalize;
+      transition: 0.3s;
+    }
+
+    .delbtn:hover {
+      background: #ff7675;
+    }
+    </style>
+</head>
+<body>
+    <div class="list">
+        <h1>to do list</h1>
+        <input type="text" placeholder="Add task.." id="inp">
+        <button id="btn">add</button>
+        <!-- <h2></h2> -->
+        <ol>
+           
+        </ol>
+    </div>
+    <script src="jquery.js"></script>
+    <script>
+        $(document).ready(function(){
+             $("#btn").click(function(){
+                 let inp1=$("#inp").val().trim();
+            if (inp1=="") {
+                if ($("#msg").length===0) {
+                   $(".list").append("<h2 id='msg'>bhai pehle kuch type tu karle</h2>")   
+                }    
+            }
+            else{
+                  $("h2").fadeOut();         
+            let li=$(`<li>${inp1} <button class="delbtn">delete</button></li>`);
+                $("ol").prepend(li);
+                $("#inp").val("");
+                $("#child").click(function(){
+                  $("li").addClass("children");
+                })
+              $(".delbtn").click(function(){
+                $(this).parent().remove();
+                
+              })
+            }
+            })
+    
+        })
+    </script>
+</body>
+</html>
